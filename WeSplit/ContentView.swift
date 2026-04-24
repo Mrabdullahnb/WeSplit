@@ -6,6 +6,19 @@
 //
 
 import SwiftUI
+struct RedWhenZeroTip: ViewModifier {
+    var tipPercentage: Int
+    
+    func body(content: Content) -> some View {
+        content
+            .foregroundStyle(tipPercentage == 0 ? .red : .primary)
+    }
+}
+extension View {
+    func redWhenZeroTip(tip: Int) -> some View {
+        modifier(RedWhenZeroTip(tipPercentage: tip))
+    }
+}
 
 struct ContentView: View {
     @State private var checkAmount = 0.0
@@ -56,6 +69,7 @@ struct ContentView: View {
                 }
                 Section("Total Check Amount "){
                     Text(grandTotal, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
+                        .redWhenZeroTip(tip: tipPercentage)
                 }
             }
             .navigationTitle("WeSplit")
